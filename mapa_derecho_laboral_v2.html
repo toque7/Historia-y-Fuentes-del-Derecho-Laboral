@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa Conceptual — Historia y Fuentes del Derecho Laboral</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #0f1117;
+  --surface:  #181c27;
+  --card:     #1e2336;
+  --border:   #2d3352;
+  --gold:     #e8b96a;
+  --gold2:    #f5d08a;
+  --teal:     #3ecfb2;
+  --coral:    #ff6b6b;
+  --violet:   #a78bfa;
+  --sky:      #60c5f1;
+  --lime:     #86efac;
+  --text:     #e8eaf0;
+  --muted:    #8891a8;
+  --white:    #ffffff;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  padding: 40px 30px 60px;
+}
+
+/* ─── background texture ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 15% 20%, rgba(232,185,106,.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 85% 75%, rgba(62,207,178,.05) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 30% at 50% 50%, rgba(167,139,250,.04) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrap { position: relative; z-index: 1; max-width: 1380px; margin: 0 auto; }
+
+/* ══════════════════════════════
+   HEADER
+══════════════════════════════ */
+.header {
+  text-align: center;
+  margin-bottom: 48px;
+  position: relative;
+}
+.header::after {
+  content: '';
+  display: block;
+  width: 180px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 18px auto 0;
+}
+
+.label-pill {
+  display: inline-block;
+  background: rgba(232,185,106,.12);
+  border: 1px solid rgba(232,185,106,.3);
+  color: var(--gold2);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 5px 18px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--white);
+}
+.header h1 em {
+  font-style: normal;
+  color: var(--gold);
+}
+.header p {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 400;
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+/* ══════════════════════════════
+   CENTRAL CONCEPT BOX
+══════════════════════════════ */
+.central-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0;
+}
+
+.central-box {
+  background: linear-gradient(135deg, #1a2040, #252d4a);
+  border: 2px solid var(--gold);
+  border-radius: 20px;
+  padding: 22px 44px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 0 40px rgba(232,185,106,.18), 0 8px 32px rgba(0,0,0,.5);
+  max-width: 580px;
+  width: 100%;
+}
+.central-box::before {
+  content: '⚖';
+  position: absolute;
+  top: -22px; left: 50%; transform: translateX(-50%);
+  background: var(--bg);
+  padding: 0 10px;
+  font-size: 1.6rem;
+  color: var(--gold);
+}
+.central-box h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--gold2);
+  letter-spacing: .03em;
+}
+.central-box p {
+  font-size: .8rem;
+  color: var(--muted);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+/* ══════════════════════════════
+   SPINE / TREE LINES
+══════════════════════════════ */
+.spine {
+  display: flex;
+  justify-content: center;
+}
+.spine-line {
+  width: 2px;
+  height: 36px;
+  background: linear-gradient(to bottom, var(--gold), var(--border));
+}
+
+.branch-bar {
+  display: flex;
+  justify-content: center;
+}
+.branch-inner {
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--border) 10%, var(--border) 90%, transparent 100%);
+  width: 88%;
+}
+
+.stems {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 0;
+}
+.stem-cell {
+  display: flex;
+  justify-content: center;
+}
+.stem-line {
+  width: 2px;
+  height: 28px;
+  background: var(--border);
+}
+
+/* ══════════════════════════════
+   4-COLUMN GRID
+══════════════════════════════ */
+.cols {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+/* ── column ── */
+.col { display: flex; flex-direction: column; gap: 12px; }
+
+.col-head {
+  border-radius: 14px;
+  padding: 14px 16px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.col-head::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,.03);
+  border-radius: inherit;
+}
+.col-head .icon { font-size: 1.6rem; display: block; margin-bottom: 6px; }
+.col-head h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #fff;
+}
+.col-head p {
+  font-size: .68rem;
+  margin-top: 4px;
+  opacity: .8;
+  line-height: 1.4;
+}
+
+/* head colors */
+.ch-gold  { background: linear-gradient(135deg,#3d2f0f,#5c4118); border: 1.5px solid var(--gold); box-shadow: 0 0 20px rgba(232,185,106,.15); }
+.ch-teal  { background: linear-gradient(135deg,#0d2e28,#123d34); border: 1.5px solid var(--teal); box-shadow: 0 0 20px rgba(62,207,178,.12); }
+.ch-violet{ background: linear-gradient(135deg,#1f1540,#2a1d55); border: 1.5px solid var(--violet); box-shadow: 0 0 20px rgba(167,139,250,.12); }
+.ch-coral { background: linear-gradient(135deg,#2e1010,#451818); border: 1.5px solid var(--coral); box-shadow: 0 0 20px rgba(255,107,107,.12); }
+
+/* ── cards ── */
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 14px 15px;
+  border-left: 3px solid transparent;
+  transition: transform .2s, box-shadow .2s;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,.4); }
+
+.card .tag {
+  font-size: .6rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+.card h4 {
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 5px;
+  line-height: 1.35;
+}
+.card p, .card ul {
+  font-size: .73rem;
+  color: #aab0c4;
+  line-height: 1.6;
+}
+.card ul { padding-left: 14px; }
+.card ul li { margin-bottom: 2px; }
+
+/* border accent per column */
+.col:nth-child(1) .card { border-left-color: var(--gold); }
+.col:nth-child(2) .card { border-left-color: var(--teal); }
+.col:nth-child(3) .card { border-left-color: var(--violet); }
+.col:nth-child(4) .card { border-left-color: var(--coral); }
+
+/* tag colors */
+.tag-gold   { background: rgba(232,185,106,.15); color: var(--gold2); }
+.tag-teal   { background: rgba(62,207,178,.12);  color: var(--teal); }
+.tag-violet { background: rgba(167,139,250,.12); color: var(--violet); }
+.tag-coral  { background: rgba(255,107,107,.12); color: var(--coral); }
+.tag-lime   { background: rgba(134,239,172,.12); color: var(--lime); }
+.tag-sky    { background: rgba(96,197,241,.12);  color: var(--sky); }
+
+/* highlight within card */
+.hl { color: var(--gold2); font-weight: 700; }
+.hl-t { color: var(--teal); font-weight: 700; }
+.hl-v { color: var(--violet); font-weight: 700; }
+.hl-c { color: var(--coral); font-weight: 700; }
+
+/* ── division pills inside col2 ── */
+.pill-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 2px;
+}
+.pill {
+  background: rgba(62,207,178,.08);
+  border: 1px solid rgba(62,207,178,.22);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: .68rem;
+  line-height: 1.4;
+}
+.pill strong { display: block; color: var(--teal); font-size: .72rem; margin-bottom: 2px; }
+
+/* ══════════════════════════════
+   BOTTOM BANNER
+══════════════════════════════ */
+.bottom-section {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}
+
+.b-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  position: relative;
+  overflow: hidden;
+}
+.b-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.b-card.bc-gold::before  { background: linear-gradient(90deg,var(--gold),transparent); }
+.b-card.bc-teal::before  { background: linear-gradient(90deg,var(--teal),transparent); }
+.b-card.bc-violet::before{ background: linear-gradient(90deg,var(--violet),transparent); }
+
+.b-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: .88rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.b-card p, .b-card li {
+  font-size: .73rem;
+  color: #9aa0b8;
+  line-height: 1.6;
+}
+.b-card ul { padding-left: 14px; }
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+.footer {
+  margin-top: 36px;
+  text-align: center;
+  font-size: .7rem;
+  color: #4a5070;
+  letter-spacing: .06em;
+}
+.footer span { color: var(--gold); }
+
+/* ══════════════════════════════
+   TIMELINE STRIP (col 1 extra)
+══════════════════════════════ */
+.timeline {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  position: relative;
+}
+.timeline h4 {
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--gold2);
+  margin-bottom: 10px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.tl-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+  align-items: flex-start;
+}
+.tl-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(232,185,106,.12);
+  border: 1.5px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .58rem;
+  font-weight: 700;
+  color: var(--gold2);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.tl-text { font-size: .7rem; color: #9aa0b8; line-height: 1.5; }
+.tl-text strong { color: var(--text); font-size: .73rem; }
+
+/* responsive */
+@media (max-width: 900px) {
+  .cols { grid-template-columns: 1fr 1fr; }
+  .stems { grid-template-columns: repeat(2,1fr); }
+  .bottom-section { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .cols { grid-template-columns: 1fr; }
+  .stems { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ══ HEADER ══ -->
+<header class="header">
+  <h1>Historia y <em>Fuentes</em><br>del Derecho Laboral</h1>
+  <p>Análisis de la evolución histórica del derecho laboral en Colombia y sus fuentes formales y materiales, conforme al Código Sustantivo del Trabajo y la Ley 2466 de 2025.</p>
+</header>
+
+<!-- ══ CENTRAL NODE ══ -->
+<div class="central-wrap">
+  <div class="central-box">
+    <h2>DERECHO LABORAL COLOMBIANO</h2>
+    <p>Rama del derecho que regula las relaciones entre <strong style="color:var(--gold2)">empleador y trabajador</strong>, creando equilibrio entre ambas partes mediante un conjunto de normas que garantizan justicia, dignidad y protección al trabajador. (Art. 1 — CST)</p>
+  </div>
+</div>
+
+<!-- connectors -->
+<div class="spine"><div class="spine-line"></div></div>
+<div class="branch-bar"><div class="branch-inner"></div></div>
+<div class="stems">
+  <div class="stem-cell"><div class="stem-line"></div></div>
+  <div class="stem-cell"><div class="stem-line"></div></div>
+  <div class="stem-cell"><div class="stem-line"></div></div>
+  <div class="stem-cell"><div class="stem-line"></div></div>
+</div>
+
+<!-- ══ 4 COLUMNS ══ -->
+<div class="cols">
+
+  <!-- ─── COL 1: HISTORIA ─── -->
+  <div class="col">
+    <div class="col-head ch-gold">
+      <span class="icon">📜</span>
+      <h3>Historia del Derecho Laboral</h3>
+      <p>Del trabajo esclavo a los derechos modernos</p>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-gold">Origen mundial</span>
+      <h4>Antecedentes Históricos</h4>
+      <p>El derecho laboral surge como respuesta a la <span class="hl">Revolución Industrial</span> (s. XVIII–XIX). Antes existía esclavitud y servidumbre; la industrialización creó una nueva relación: <em>empleador vs. trabajador asalariado</em>, con explotación extrema que impulsó los movimientos obreros.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-gold">Colombia — s. XX</span>
+      <h4>⚡ Huelga de Betsabé Espinal (1920)</h4>
+      <p>Trabajadoras de la <span class="hl">Fábrica de Tejidos de Bello, Antioquia</span>, lideradas por Betsabé Espinal, lucharon contra bajos salarios, jornadas extenuantes y acoso sexual. Lograron:</p>
+      <ul>
+        <li>Aumento salarial del <span class="hl">40%</span></li>
+        <li>Reducción de jornada a <span class="hl">10 horas</span></li>
+        <li>Primer gran hito del movimiento obrero colombiano</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-gold">Reconocimiento sindical</span>
+      <h4>Primeras Leyes Laborales</h4>
+      <ul>
+        <li><span class="hl">Ley 83 de 1931</span> — derecho a la huelga y sindicatos</li>
+        <li><span class="hl">Ley 10 de 1934</span> — primeras prestaciones</li>
+        <li><span class="hl">Decreto 652 de 1935</span> — contrato de trabajo</li>
+        <li><span class="hl">Ley 6 de 1945</span> — prestaciones sociales y convenciones colectivas</li>
+        <li>Surgimiento de la <span class="hl">CTC (1936)</span>, <span class="hl">UTC (1946)</span> y <span class="hl">CUT (1986)</span></li>
+      </ul>
+    </div>
+
+    <div class="timeline">
+      <h4>⏱ Línea de Tiempo</h4>
+      <div class="tl-item">
+        <div class="tl-dot">1920</div>
+        <div class="tl-text"><strong>Huelga Betsabé Espinal</strong> — primer movimiento obrero femenino</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">1931</div>
+        <div class="tl-text"><strong>Ley 83</strong> — sindicatos y huelga reconocidos</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">1945</div>
+        <div class="tl-text"><strong>Ley 6</strong> — prestaciones sociales y convenciones</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">1950</div>
+        <div class="tl-text"><strong>Código Sustantivo del Trabajo</strong> — unificación normativa</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">1991</div>
+        <div class="tl-text"><strong>Constitución Política</strong> — derechos laborales fundamentales</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">1993</div>
+        <div class="tl-text"><strong>Ley 100</strong> — Sistema de Seguridad Social Integral</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">2025</div>
+        <div class="tl-text"><strong>Ley 2466</strong> — Reforma laboral: trabajo digno y decente</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── COL 2: DIVISIONES ─── -->
+  <div class="col">
+    <div class="col-head ch-teal">
+      <span class="icon">🏗️</span>
+      <h3>Divisiones del Derecho Laboral</h3>
+      <p>Las cuatro ramas que lo componen</p>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-teal">División A</span>
+      <h4>👤 Derecho Individual del Trabajo</h4>
+      <p>Regula la relación directa entre <span class="hl-t">empleador y trabajador</span>. Incluye:</p>
+      <ul>
+        <li>Contrato de trabajo y sus elementos</li>
+        <li>Periodo de prueba y clases de contratos</li>
+        <li>Salarios, jornada laboral y trabajo suplementario</li>
+        <li>Prestaciones sociales (cesantías, primas, vacaciones)</li>
+        <li>Descansos remunerados</li>
+        <li>Despido e indemnizaciones por justa e injusta causa</li>
+        <li>Reglamento interno de trabajo</li>
+        <li>Principios del derecho laboral</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-teal">División B</span>
+      <h4>🏭 Derecho Colectivo del Trabajo</h4>
+      <p>Regula las relaciones entre <span class="hl-t">grupos de trabajadores</span> y empleadores:</p>
+      <ul>
+        <li>Derecho de asociación y sindicatos</li>
+        <li>Constitución sindical, estatutos y clases</li>
+        <li>Funciones sindicales y fuero sindical</li>
+        <li>Negociación colectiva y pliego de peticiones</li>
+        <li>La huelga: requisitos, ilegalidad y efectos</li>
+        <li>Convención colectiva y pacto colectivo</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-teal">División C</span>
+      <h4>🏥 Seguridad Social</h4>
+      <p>Protege al ser humano en <span class="hl-t">todas las etapas de su vida</span>. En Colombia la Constitución (Art. 48) la consagra como derecho irrenunciable. Conformada por:</p>
+      <div class="pill-grid">
+        <div class="pill"><strong>🩺 Salud</strong>EPS, cobertura médica y atención</div>
+        <div class="pill"><strong>🧓 Pensión</strong>Vejez, invalidez y sobrevivencia</div>
+        <div class="pill"><strong>⚠️ Riesgos Laborales</strong>ARL, accidentes y enfermedades</div>
+        <div class="pill"><strong>➕ Serv. Complementarios</strong>SENA, ICBF, Cajas de compensación</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-teal">División D</span>
+      <h4>⚖️ Derecho Procesal Laboral</h4>
+      <p>Conjunto de normas que regulan el <span class="hl-t">procedimiento para resolver conflictos laborales</span> (individuales y colectivos). En Colombia contamos con el Código de Procedimiento Laboral que establece:</p>
+      <ul>
+        <li>Competencia de los jueces laborales</li>
+        <li>Requisitos de la demanda y sus anexos</li>
+        <li>Causales de devolución de demanda</li>
+        <li>Clases de procesos y contestación</li>
+        <li>Trámite de procesos y recursos</li>
+        <li>Conciliación y mediación laboral</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ─── COL 3: FUENTES FORMALES ─── -->
+  <div class="col">
+    <div class="col-head ch-violet">
+      <span class="icon">📌</span>
+      <h3>Fuentes Formales</h3>
+      <p>Normas jurídicas que dan origen al derecho laboral</p>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-violet">Fuente 1</span>
+      <h4>🏛️ La Constitución Política</h4>
+      <p>Norma de normas. Establece los <span class="hl-v">derechos fundamentales laborales</span>:</p>
+      <ul>
+        <li><strong>Art. 25</strong> — El trabajo es un derecho y obligación social</li>
+        <li><strong>Art. 26</strong> — Libre escogencia de profesión u oficio</li>
+        <li><strong>Art. 48</strong> — Seguridad social irrenunciable</li>
+        <li><strong>Art. 53</strong> — Principios mínimos fundamentales del trabajo</li>
+        <li><strong>Art. 54</strong> — Formación y habilitación profesional</li>
+        <li><strong>Art. 55</strong> — Negociación colectiva</li>
+        <li><strong>Art. 56</strong> — Derecho de huelga</li>
+        <li><strong>Art. 57</strong> — Participación en gestión empresarial</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-violet">Fuente 2 y 3</span>
+      <h4>📝 Las Leyes y Reglamentos</h4>
+      <p>Expedidas por el <span class="hl-v">Congreso de la República</span>. Principales:</p>
+      <ul>
+        <li>Código Sustantivo del Trabajo (1950)</li>
+        <li>Ley 50 de 1990 (reforma laboral)</li>
+        <li>Ley 100 de 1993 (Seguridad Social)</li>
+        <li>Ley 789 de 2002 (empleo)</li>
+        <li>Ley 1221 de 2008 (Teletrabajo)</li>
+        <li>Ley 1788 de 2016 (primas domésticos)</li>
+        <li><span class="hl-v">Ley 2466 de 2025</span> (Reforma laboral vigente)</li>
+      </ul>
+      <p style="margin-top:6px;">Los <em>reglamentos</em> son decretos del ejecutivo que desarrollan las leyes laborales.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-violet">Fuente 4</span>
+      <h4>🤝 Convenios Colectivos</h4>
+      <p>Acuerdos negociados entre <span class="hl-v">sindicatos y empleadores</span>. Generan derechos superiores a la ley para los trabajadores afiliados. Pueden ser convenciones colectivas o pactos colectivos.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-violet">Fuentes 5, 6 y 7</span>
+      <h4>🔄 Costumbre · Jurisprudencia · Principios</h4>
+      <p><span class="hl-v">Costumbre:</span> Prácticas laborales reiteradas y aceptadas que pueden crear derechos.</p>
+      <p style="margin-top:5px;"><span class="hl-v">Jurisprudencia:</span> Decisiones de la Corte Constitucional y Corte Suprema protegiendo: seguridad social, mujer embarazada, prepensionados, mínimo vital e incapacidades.</p>
+      <p style="margin-top:5px;"><span class="hl-v">Principios:</span> Primacía de la realidad · Irrenunciabilidad · In dubio pro operario · Favorabilidad · Buena fe · Estabilidad.</p>
+    </div>
+  </div>
+
+  <!-- ─── COL 4: FUENTES MATERIALES + RELACIONES ─── -->
+  <div class="col">
+    <div class="col-head ch-coral">
+      <span class="icon">🌐</span>
+      <h3>Fuentes Materiales y Relaciones</h3>
+      <p>Causas reales y vínculos con otras ramas</p>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-coral">Fuente material 1</span>
+      <h4>👥 Factores Sociales</h4>
+      <p>Los <span class="hl-c">movimientos obreros</span>, huelgas, protestas y la lucha de grupos vulnerables (mujeres, migrantes, trabajadores domésticos) presionan la creación de nuevas normas que amplían derechos laborales.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-coral">Fuente material 2</span>
+      <h4>💰 Factores Económicos</h4>
+      <p>La <span class="hl-c">industrialización</span>, la relación capital-trabajo, el mercado laboral, la globalización y las nuevas formas de trabajo (teletrabajo, plataformas digitales, trabajo remoto) exigen regulación constante.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-coral">Fuente material 3</span>
+      <h4>🏛️ Factores Políticos</h4>
+      <p>Decisiones gubernamentales, compromisos con la <span class="hl-c">OIT (Organización Internacional del Trabajo)</span>, reformas impulsadas por partidos políticos, tratados de libre comercio con cláusulas laborales y políticas de empleo formal.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-sky">Relaciones</span>
+      <h4>🔗 Relación con Otras Ramas del Derecho</h4>
+      <ul>
+        <li><span style="color:var(--sky);font-weight:700;">Constitucional:</span> arts. 1, 17, 25–57 protegen derechos laborales fundamentales</li>
+        <li><span style="color:var(--sky);font-weight:700;">Administrativo:</span> regula al servidor público y su relación con el Estado</li>
+        <li><span style="color:var(--sky);font-weight:700;">Penal:</span> Arts. 198–199 del CP tipifican delitos contra derechos laborales y sindicales (Ley 1453/2011)</li>
+        <li><span style="color:var(--sky);font-weight:700;">Societario:</span> regula a los socios-trabajadores en empresas y sus derechos</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="tag tag-lime">Ley 2466 / 2025</span>
+      <h4>⚡ Reforma Laboral Vigente</h4>
+      <p>Modifica el CST, Ley 50/1990 y Ley 789/2002. Busca:</p>
+      <ul>
+        <li>Trabajo <span class="hl">digno y decente</span></li>
+        <li>Remuneración justa y bienestar integral</li>
+        <li>Diálogo social y empleo formal</li>
+        <li><span class="hl">Trabajadores migrantes:</span> el estatus migratorio NO impide exigir derechos laborales. Mismas garantías que los nacionales.</li>
+        <li>El código rige para <strong>todos los habitantes</strong> sin importar nacionalidad (Art. 2)</li>
+      </ul>
+    </div>
+  </div>
+
+</div><!-- end cols -->
+
+<!-- ══ BOTTOM SECTION ══ -->
+<div class="bottom-section">
+
+  <div class="b-card bc-gold">
+    <h4 style="color:var(--gold2);">📍 Ámbito de Aplicación Territorial</h4>
+    <p><strong style="color:var(--text);">Art. 2 CST — Ley 2466/2025:</strong> El Código Sustantivo del Trabajo rige en <strong style="color:var(--gold2)">todo el territorio de la República de Colombia</strong> para todos sus habitantes, <em>sin consideración a su nacionalidad</em>. Los trabajadores extranjeros, sin importar su estatus migratorio, gozan de las mismas garantías laborales que los colombianos.</p>
+  </div>
+
+  <div class="b-card bc-teal">
+    <h4 style="color:var(--teal);">📐 Principios Mínimos Fundamentales (Art. 53 Constitución)</h4>
+    <ul>
+      <li>Igualdad de oportunidades para los trabajadores</li>
+      <li>Remuneración mínima vital y móvil</li>
+      <li>Estabilidad en el empleo</li>
+      <li>Irrenunciabilidad a los beneficios mínimos</li>
+      <li>Primacía de la realidad sobre las formalidades</li>
+      <li>Situación más favorable al trabajador en caso de duda</li>
+      <li>Protección especial a la mujer, maternidad y menor de edad</li>
+      <li>Garantía a la seguridad social y al descanso</li>
+    </ul>
+  </div>
+
+  <div class="b-card bc-violet">
+    <h4 style="color:var(--violet);">💡 El Derecho Laboral es Dinámico</h4>
+    <p style="margin-bottom:8px;">Evoluciona constantemente con la sociedad. Ejemplos de esa evolución:</p>
+    <ul>
+      <li><strong style="color:var(--text);">Teletrabajo</strong> (Ley 1221/2008) y <strong style="color:var(--text);">Trabajo Remoto</strong></li>
+      <li><strong style="color:var(--text);">Desconexión laboral</strong> — derecho a no ser contactado fuera del horario</li>
+      <li><strong style="color:var(--text);">Primas domésticos</strong> (Ley 1788/2016) — reconocimiento tardío pero justo</li>
+      <li><strong style="color:var(--text);">Protección migrantes</strong> — Ley 2466/2025, Art. 37</li>
+      <li>Nuevas formas laborales: <strong style="color:var(--text);">plataformas digitales</strong> y gig economy</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ══ FOOTER ══ -->
+<div class="footer">
+  Universidad del Magdalena &nbsp;·&nbsp; <span>Briyith Ruiz</span> &nbsp;·&nbsp; 2026
+</div>
+
+</div><!-- end wrap -->
+</body>
+</html>
